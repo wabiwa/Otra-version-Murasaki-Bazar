@@ -1,0 +1,50 @@
+{% extends "ferreteria/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">Ventas Registradas</h2>
+
+    <div class="card shadow border-0 p-3">
+        <table class="table table-hover text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Total</th>
+                    <th>Detalle</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for v in ventas %}
+                <tr>
+                    <td>{{ v.id }}</td>
+                    <td>{{ v.usuario.username }}</td>
+                    <td>{{ v.fecha|date:"d-m-Y H:i" }}</td>
+                    <td>${{ v.total|floatformat:0 }}</td>
+                    <td>
+                        <a href="{% url 'detalle_venta' v.id %}" class="btn btn-murasaki btn-sm">
+                            Ver Detalle
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{% url 'eliminar_orden' v.id %}"
+                        class="btn btn-danger btn-sm"
+                        onclick="return confirm('¿Seguro que deseas eliminar esta orden completa?')">Eliminar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-muted">No hay ventas registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+{% endblock %}

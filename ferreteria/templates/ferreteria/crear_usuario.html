@@ -1,0 +1,53 @@
+{% extends "ferreteria/base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header text-white" style="background-color: #59359a;">
+                <h4 class="mb-0"><i class="bi bi-person-badge"></i> {{ titulo }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">{{ field.label }}</label>
+                            
+                            {% if field.name == 'es_staff' %}
+                                <div class="form-check form-switch">
+                                    {{ field }}
+                                    <label class="form-check-label text-muted">{{ field.help_text }}</label>
+                                </div>
+                            {% else %}
+                                {{ field }}
+                                {% if field.help_text and field.name != 'es_staff' %}
+                                    <div class="form-text small">{{ field.help_text }}</div>
+                                {% endif %}
+                            {% endif %}
+
+                            {% if field.errors %}
+                                <div class="text-danger small">{{ field.errors }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-success">Crear Usuario</button>
+                        <a href="{% url 'listar_usuarios' %}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Script para estilizar los inputs automáticamente
+    document.querySelectorAll('input').forEach(e => {
+        if(e.type !== 'checkbox') e.classList.add('form-control');
+        else e.classList.add('form-check-input');
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "tienda/base.html" %}
+
+{% load matematica %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">Detalle de la Compra #{{ orden.id }}</h2>
+
+    <div class="card shadow border-0 p-4">
+
+        <p><strong>Fecha:</strong> {{ orden.fecha|date:"d-m-Y H:i" }}</p>
+        <p><strong>Total Pagado:</strong> ${{ orden.total }}</p>
+
+        <hr>
+
+        <h4 class="mb-3">🛍 Productos</h4>
+
+        <table class="table table-bordered text-center align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Imagen</th>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Precio Pagado</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for d in detalles %}
+                <tr>
+                    <td>
+                        {% if d.producto.imagen %}
+                            <img src="{{ d.producto.imagen.url }}" width="70" height="70" style="object-fit: cover; border-radius: 8px;">
+                        {% else %}
+                            <span class="text-muted">Sin imagen</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ d.producto.nombre }}</td>
+                    <td>{{ d.cantidad }}</td>
+                    <td>
+                        ${{ d.precio_al_momento }}
+                        {% if d.producto.oferta > 0 %}
+                            <div class="text-danger small">-{{ d.producto.oferta }}%</div>
+                        {% endif %}
+                    </td>
+                    <td>${{ d.cantidad|mul:d.precio_al_momento }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{% url 'mis_compras' %}" class="btn btn-secondary mt-3">
+            ← Volver
+        </a>
+
+    </div>
+
+</div>
+{% endblock %}

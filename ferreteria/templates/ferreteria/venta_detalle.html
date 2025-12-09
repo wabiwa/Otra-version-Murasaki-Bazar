@@ -1,0 +1,57 @@
+{% extends "ferreteria/base.html" %}
+
+{% load matematica %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">Detalle de la Orden #{{ orden.id }}</h2>
+
+    <div class="card shadow border-0 p-4">
+        <div>
+            <p><strong>Cliente:</strong> {{ orden.usuario.username }}</p>
+            <p><strong>Fecha:</strong> {{ orden.fecha|date:"d-m-Y H:i" }}</p>
+            <p><strong>Total:</strong> ${{ orden.total }}</p>
+            <a href="{% url 'eliminar_orden' orden.id %}"
+            class="btn btn-danger btn-sm"
+            onclick="return confirm('¿Eliminar esta orden completa? Esta acción no se puede deshacer.')">Eliminar Orden Completa</a>
+        </div>
+        
+        <hr>
+        <h4 class="mb-3">🛒 Productos Comprados</h4>
+
+        <table class="table table-bordered text-center align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Precio al Momento</th>
+                    <th>Subtotal</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for d in detalles %}
+                <tr>
+                    <td>{{ d.producto.nombre }}</td>
+                    <td>{{ d.cantidad }}</td>
+                    <td>${{ d.precio_al_momento }}</td>
+                    <td>${{ d.cantidad|mul:d.precio_al_momento }}</td>
+                    <td>
+                        <a href="{% url 'eliminar_detalle' d.id %}" 
+                        class="btn btn-danger btn-sm"
+                        onclick="return confirm('¿Eliminar este producto de la orden?');">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{% url 'listar_ventas' %}" class="btn btn-secondary mt-3">
+            ← Volver
+        </a>
+    </div>
+
+</div>
+{% endblock %}

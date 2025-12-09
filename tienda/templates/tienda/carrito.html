@@ -1,0 +1,116 @@
+{% extends "tienda/base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4" style="color: #6f42c1;"><i class="bi bi-cart4"></i> Tu Carrito de Compras</h2>
+
+    {% if request.session.carrito.items %}
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead style="background-color: #f3e5f5;">
+                                <tr>
+                                    <th></th>
+                                    <th>Producto</th>
+                                    <th>Precio</th>
+                                    <th>Cant.</th>
+                                    <th>Subtotal</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for key, value in request.session.carrito.items %}
+                                <tr>
+                                    <td>
+                                        {% if value.imagen %}
+                                            <img src="{{ value.imagen }}" alt="img" width="50" height="50" class="rounded object-fit-cover">
+                                        {% else %}
+                                            <span class="text-muted small">Sin foto</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <strong>{{ value.nombre }}</strong>
+                                        {% if value.es_preventa %}
+                                            <br><span class="badge bg-warning text-dark">Llega: {{ value.fecha_llegada }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if value.precio < value.precio_original %}
+                                            <span class="text-muted text-decoration-line-through">${{ value.precio_original }}</span><br>
+                                            <span class="fw-bold" style="color:#d9534f;">${{ value.precio }}</span>
+                                        {% else %}
+                                            ${{ value.precio }}
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'restar' value.producto_id %}" class="btn btn-sm btn-outline-secondary">-</a>
+                                        <span class="mx-2">{{ value.cantidad }}</span>
+                                        <a href="{% url 'agregar' value.producto_id %}" class="btn btn-sm btn-outline-secondary">+</a>
+                                    </td>
+                                    <td>
+                                        ${% widthratio value.precio 1 value.cantidad %}
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'eliminar' value.producto_id %}" class="text-danger"><i class="bi bi-trash"></i></a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="text-end mt-3">
+                    <a href="{% url 'limpiar' %}" class="btn btn-outline-danger btn-sm">Vaciar Carrito</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow p-3 border-0" style="background-color: #f3e5f5;">
+                    <h4 class="fw-bold" style="color: #6f42c1;">Resumen</h4>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="fs-5">Total a Pagar:</span>
+                        <span class="fs-4 fw-bold">${{ importe_total_carrito }}</span>
+                    </div>
+
+                    {% for key, value in request.session.carrito.items %}
+                        {% if value.es_preventa %}
+                            <div class="alert alert-warning small">
+                                <strong>⚠ Tienes productos en Pre-venta</strong>
+                                <hr class="my-1">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="envio" id="envio1" checked>
+                                    <label class="form-check-label" for="envio1">
+                                        Retirar todo junto (el {{ value.fecha_llegada }})
+                                    </label>
+                                </div>
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="radio" name="envio" id="envio2">
+                                    <label class="form-check-label" for="envio2">
+                                        Retirar lo disponible HOY y el resto después.
+                                    </label>
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+
+                    <a href="{% url 'confirmar_compra' %}" class="btn btn-murasaki w-100 py-2 fs-5 mt-2">
+                        <i class="bi bi-credit-card"></i> Confirmar y Pagar
+                    </a>
+                    
+                    <a href="{% url 'home' %}" class="btn btn-link text-muted w-100 mt-2">Seguir comprando</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-basket display-1 text-muted"></i>
+            <h3 class="mt-3 text-muted">Tu carrito está vacío</h3>
+            <a href="{% url 'home' %}" class="btn btn-murasaki mt-3">Ir a la Tienda</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

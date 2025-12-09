@@ -1,0 +1,32 @@
+{% extends "ferreteria/base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white text-center">
+                <h4 class="mb-0"><i class="bi bi-exclamation-triangle-fill"></i> Eliminar Categoría</h4>
+            </div>
+            <div class="card-body text-center p-4">
+                <h5 class="mb-3">¿Estás seguro que deseas eliminar esta categoría?</h5>
+                
+                <div class="alert alert-light border">
+                    <p class="mb-0 fw-bold fs-4">{{ categoria.nombre }}</p>
+                </div>
+
+                <div class="alert alert-warning small">
+                    <i class="bi bi-info-circle"></i> <strong>Cuidado:</strong> Si borras esta categoría, los productos que estén dentro podrían quedar sin categoría o causar errores si no están protegidos.
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-center mt-4">
+                        <a href="{% url 'listar_categorias' %}" class="btn btn-secondary px-4">Cancelar</a>
+                        <button type="submit" class="btn btn-danger px-4">Sí, Eliminar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

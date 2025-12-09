@@ -1,0 +1,76 @@
+{% extends "ferreteria/base.html" %}
+
+{% block content %}
+<div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="text-secondary"><i class="bi bi-box-seam"></i> Inventario de Productos</h3>
+        <a href="{% url 'crear' %}" class="btn btn-success">
+            <i class="bi bi-plus-lg"></i> Nuevo Producto
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Imagen</th>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Stock</th>
+                    <th>Precio</th>
+                    <th>Estado</th> <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in productos %}
+                <tr>
+                    <td>
+                        {% if p.imagen %}
+                            <img src="{{ p.imagen.url }}" alt="img" width="50" height="50" class="rounded object-fit-cover">
+                        {% else %}
+                            <span class="text-muted small">Sin foto</span>
+                        {% endif %}
+                    </td>
+                    <td class="fw-bold">{{ p.nombre }}</td>
+                    <td><span class="badge bg-secondary">{{ p.categoria.nombre }}</span></td>
+                    <td>
+                        {% if p.stock > 0 %}
+                            <span class="text-success fw-bold">{{ p.stock }} u.</span>
+                        {% else %}
+                            <span class="text-danger fw-bold">Agotado</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if p.oferta > 0 %}
+                            <span class="text-danger fw-bold">
+                                ${{ p.precio_unitario }} - {{ p.oferta }}% OFF
+                            </span>
+                        {% else %}
+                            ${{ p.precio_unitario }}
+                        {% endif %}
+                    </td>
+                    
+                    <td>
+                        {% if p.es_preventa %}
+                            <span class="badge bg-warning text-dark">Pre-venta</span>
+                            <br><small class="text-muted">{{ p.fecha_llegada|date:"d/m/Y" }}</small>
+                        {% else %}
+                            <span class="badge bg-success">Disponible</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="text-end">
+                        <a href="{% url 'editar' p.id %}" class="btn btn-sm btn-outline-primary" title="Editar"><i class="bi bi-pencil"></i></a>
+                        <a href="{% url 'eliminar_producto' p.id %}" class="btn btn-sm btn-outline-danger" title="Eliminar"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center py-4">No hay productos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

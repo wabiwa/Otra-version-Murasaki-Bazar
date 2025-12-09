@@ -1,0 +1,105 @@
+{% extends "tienda/base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<div id="bannerOfertas" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <button class="carousel-control-prev" type="button" data-bs-target="#bannerOfertas" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#bannerOfertas" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+        <div class="carousel-item active">
+            <div class="banner-slide oferta3">
+                <div class="banner-content text-center text-white">
+                    <h2 class="fw-bold">Productos Nuevos</h2>
+                    <p class="mb-3">Ya disponibles en nuestro catálogo</p>
+                    <a href="{% url 'ver_nuevos' %}" class="btn btn-warning px-4">Explorar</a>
+                </div>
+            </div>
+        </div>
+
+        {% if ofertas|length > 0 %}
+        <div class="carousel-item">
+            <div class="banner-slide oferta1">
+                <div class="banner-content text-center text-white">
+                    <h2 class="fw-bold">Ofertas Especiales</h2>
+                    <p class="mb-3">Aprovecha los descuentos limitados</p>
+                    <a href="{% url 'ver_ofertas' %}" class="btn btn-warning px-4">Ver ofertas</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="carousel-item">
+            <div class="banner-slide oferta2">
+                <div class="banner-content text-center text-white">
+                    <h2 class="fw-bold"> Envíos Gratis</h2>
+                    <p class="mb-3">Por compras sobre $30.000</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row">
+        {% for producto in productos %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div style="height: 250px; overflow: hidden; background: #eee;">
+                        {% if producto.imagen %}
+                            <img src="{{ producto.imagen.url }}" class="card-img-top h-100 w-100" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                        {% else %}
+                            <div class="d-flex align-items-center justify-content-center h-100 text-muted">Sin Imagen</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title text-center">{{ producto.nombre }}</h5>
+                        {% if producto.oferta > 0 %}
+                            <div class="text-center">
+                                <span class="text-muted text-decoration-line-through">$ {{ producto.precio_unitario }}</span><br>
+                                <span class="fw-bold" style="color: #d9534f;">
+                                    $ {{ producto.precio_con_oferta }}
+                                </span>
+                                <div class="badge bg-danger">-{{ producto.oferta }}%</div>
+                            </div>
+                        {% else %}
+                            <h3 class="fw-bold text-center mb-3" style="color: #6f42c1;">$ {{ producto.precio_unitario }}</h3>
+                        {% endif %}
+
+                        {% if producto.es_preventa %}
+                            <div class="alert alert-warning py-2 text-center small">
+                                <i class="bi bi-cone-striped"></i> <strong>Pre-venta</strong><br>
+                                Llega: {{ producto.fecha_llegada|date:"d/m/Y" }}
+                            </div>
+                            <a href="{% url 'agregar' producto.id %}" class="btn btn-warning w-100 fw-bold mt-auto">
+                                <i class="bi bi-calendar-check"></i> Reservar
+                            </a>
+                        {% else %}
+                            <div class="mb-3"></div> <a href="{% url 'agregar' producto.id %}" class="btn btn-murasaki w-100 mt-auto">
+                                <i class="bi bi-cart-plus"></i> Agregar
+                            </a>
+                        {% endif %}
+
+                        <a href="{% url 'detalle' producto.id %}" class="btn btn-outline-secondary btn-sm w-100 mt-2">
+                            Ver Detalles
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center py-5">
+                <h3 class="text-muted">No hay productos disponibles por el momento.</h3>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

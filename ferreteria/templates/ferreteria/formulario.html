@@ -1,0 +1,61 @@
+{% extends "ferreteria/base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">{{ titulo }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="row g-3">
+                        {% for field in form %}
+                        <div class="col-12">
+                            <label class="form-label fw-bold">{{ field.label }}</label>
+                            
+                            {% if field.name == 'es_preventa' %}
+                                <div class="form-check form-switch">
+                                    {{ field }} <label class="form-check-label text-muted">Activar si el producto aún no llega.</label>
+                                </div>
+                            {% elif field.name == 'fecha_llegada' or field.name == 'fecha_ingreso' %}
+                                {{ field }}
+                                <div class="form-text">Formato: DD/MM/AAAA (Ej: 30/12/2025)</div>
+                            {% else %}
+                                {{ field }}
+                            {% endif %}
+                            
+                            {% if field.errors %}
+                                <div class="text-danger small">{{ field.errors }}</div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <hr class="my-4">
+                    
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{% url 'listar' %}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-save"></i> Guardar Producto
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Agregar clase form-control a todos los inputs excepto checkboxes
+    document.querySelectorAll('input, select, textarea').forEach(e => {
+        if(e.type === 'checkbox') {
+            e.classList.add('form-check-input');
+        } else {
+            e.classList.add('form-control');
+        }
+    });
+</script>
+{% endblock %}

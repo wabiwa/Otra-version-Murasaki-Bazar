@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libertinus+Keyboard&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --murasaki-main: #6f42c1;
+    --murasaki-dark: #59359a;
+    --murasaki-light: #f3e5f5;
+}
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.navbar-murasaki { 
+    background-color: var(--murasaki-main); 
+}
+
+.btn-murasaki {
+    background-color: var(--murasaki-main);
+    color: white;
+    border: none;
+}
+.btn-murasaki:hover { 
+    background-color: var(--murasaki-dark); 
+    color: white; 
+}
+
+footer {
+    margin-top: auto; 
+    background-color: #212529; 
+    color: white; 
+}
+
+.carousel {
+    padding-bottom: 100px;
+}
+
+.banner-slide {
+    height: 55vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.banner-slide::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.banner-content {
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.banner-slide.oferta1, .banner-slide.oferta2, .banner-slide.oferta3 {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 400px;
+}
+
+.banner-slide.oferta1 {
+    background-image: url("../images/ofertas.jpg");
+}
+
+.banner-slide.oferta2 {
+    background-image: url("../images/delivery.jpg");
+}
+
+.banner-slide.oferta3 {
+    background-image: url("../images/fondo\ nuevo.jpg");
+}
+
+@media (max-width: 768px) {
+    .banner-slide {
+        height: 40vh;
+    }
+
+    .banner-content h2 {
+        font-size: 1.8rem;
+    }
+}
